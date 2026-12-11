@@ -50,3 +50,7 @@ vite.config.*.timestamp-*
 test_page.md
 prompt_page.md
 Brandbook_Nemili_Revisi*.pdf
+
+# Local-only skill (third-party guide content): keep out of the public repo
+.claude/skills/ux-foundations/
+.agents/skills/ux-foundations
