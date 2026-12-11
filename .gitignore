@@ -49,6 +49,7 @@ vite.config.*.timestamp-*
 # (glob: the filename on disk uses a decomposed accent, "Revisión")
 test_page.md
 prompt_page.md
+design-plan.md
 Brandbook_Nemili_Revisi*.pdf
 
 # Local-only skill (third-party guide content): keep out of the public repo

@@ -14,10 +14,10 @@ export default definePreview({
     },
     backgrounds: {
       options: {
-        page: { name: 'bg', value: 'var(--bg)' },
-        code: { name: 'code-bg', value: 'var(--code-bg)' },
+        warm: { name: 'Warm white', value: 'var(--color-warm)' },
+        ink: { name: 'Neutral black', value: 'var(--color-ink)' },
       },
     },
   },
-  initialGlobals: { backgrounds: { value: 'page' } },
+  initialGlobals: { backgrounds: { value: 'warm' } },
 });

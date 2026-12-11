@@ -12,6 +12,6 @@ export default defineMain({
     "@storybook/addon-docs"
   ],
   "framework": "@storybook/react-vite",
-  // App references /icons.svg from public/
+  // public/ holds the favicon
   "staticDirs": ["../public"]
 });

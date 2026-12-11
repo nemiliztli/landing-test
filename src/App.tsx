@@ -1,122 +1,132 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Fragment, useEffect, useReducer } from 'react';
+import { AppShell } from './components/AppShell';
+import { DemoMenu } from './components/DemoMenu';
+import { MATCHES, MOCK_CV } from './data/mock';
+import { AfterScreen } from './screens/AfterScreen';
+import { BothYesScreen } from './screens/BothYesScreen';
+import { CallScreen } from './screens/CallScreen';
+import { CvScreen } from './screens/CvScreen';
+import { FindingScreen } from './screens/FindingScreen';
+import { GuideScreen } from './screens/GuideScreen';
+import { MatchScreen } from './screens/MatchScreen';
+import { SignUpScreen } from './screens/SignUpScreen';
+import { StoryScreen } from './screens/StoryScreen';
+import { SummaryScreen } from './screens/SummaryScreen';
+import { WelcomeScreen } from './screens/WelcomeScreen';
+import { INITIAL_STATE, UPDATE_INDEX, reducer, type AppState } from './state';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App({ initialState }: { initialState?: Partial<AppState> }) {
+  const [state, dispatch] = useReducer(reducer, { ...INITIAL_STATE, ...initialState });
+  const match = MATCHES[state.matchIndex];
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [state.step, state.persona, state.visit]);
+
+  let screen;
+  if (state.persona === 'guide') {
+    screen = (
+      <GuideScreen
+        status={state.guide}
+        onStatus={(status) => dispatch({ type: 'guide', status })}
+        onSeeSeekerSide={() => dispatch({ type: 'seeSeekerSide' })}
+      />
+    );
+  } else {
+    switch (state.step) {
+      case 'welcome':
+        screen = <WelcomeScreen onJoin={() => dispatch({ type: 'go', step: 'signup' })} />;
+        break;
+      case 'signup':
+        screen = (
+          <SignUpScreen
+            initialEmail={state.email}
+            initialConsent={state.recordingConsent}
+            onSubmit={(email, recordingConsent) => dispatch({ type: 'signUp', email, recordingConsent })}
+          />
+        );
+        break;
+      case 'story':
+        screen = (
+          <StoryScreen
+            answers={state.answers}
+            updating={state.updating}
+            onAnswer={(session, text) => dispatch({ type: 'answer', session, text })}
+            onAllDone={() => dispatch({ type: 'go', step: 'cv' })}
+            onUpdateDone={() => dispatch({ type: 'finishUpdate' })}
+          />
+        );
+        break;
+      case 'cv':
+        screen = (
+          <CvScreen
+            cv={state.cv}
+            onParsed={() => dispatch({ type: 'cvParsed', cv: MOCK_CV })}
+            onChange={(cv) => dispatch({ type: 'cvChanged', cv })}
+            onContinue={() => dispatch({ type: 'go', step: 'summary' })}
+          />
+        );
+        break;
+      case 'summary':
+        screen = (
+          <SummaryScreen
+            recentUpdate={state.answers[UPDATE_INDEX].at(-1)}
+            onTalkAgain={() => dispatch({ type: 'startUpdate' })}
+            onFind={() => dispatch({ type: 'go', step: 'finding' })}
+          />
+        );
+        break;
+      case 'finding':
+        screen = (
+          <FindingScreen afterDecline={state.declinedOnce} onSimulateMatch={() => dispatch({ type: 'matchFound' })} />
+        );
+        break;
+      case 'match':
+        screen = (
+          <MatchScreen
+            match={match}
+            onBothYes={() => dispatch({ type: 'bothYes' })}
+            onDecline={() => dispatch({ type: 'decline' })}
+          />
+        );
+        break;
+      case 'both-yes':
+        screen = (
+          <BothYesScreen match={match} onNext={(m) => dispatch({ type: 'go', step: m === 'app' ? 'call' : 'after' })} />
+        );
+        break;
+      case 'call':
+        screen = (
+          <CallScreen
+            match={match}
+            youConsent={state.recordingConsent}
+            themConsent={state.theirRecordingConsent}
+            onYouConsent={(value) => dispatch({ type: 'setRecording', value })}
+            onThemConsent={(value) => dispatch({ type: 'setTheirRecording', value })}
+            onLeave={() => dispatch({ type: 'go', step: 'after' })}
+          />
+        );
+        break;
+      case 'after':
+        screen = <AfterScreen onSeeGuide={() => dispatch({ type: 'persona', persona: 'guide' })} />;
+        break;
+    }
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href={`${import.meta.env.BASE_URL}icons.svg#documentation-icon`}></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href={`${import.meta.env.BASE_URL}icons.svg#social-icon`}></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#github-icon`}></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#discord-icon`}></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#x-icon`}></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#bluesky-icon`}></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <AppShell
+      dark={state.persona === 'seeker' && state.step === 'welcome'}
+      demoMenu={
+        <DemoMenu
+          persona={state.persona}
+          step={state.step}
+          onJump={(step) => dispatch({ type: 'go', step })}
+          onPersona={(persona) => dispatch({ type: 'persona', persona })}
+          onRestart={() => dispatch({ type: 'restart' })}
+        />
+      }
+    >
+      <Fragment key={`${state.persona}:${state.step}:${state.matchIndex}:${state.visit}`}>{screen}</Fragment>
+    </AppShell>
+  );
 }
-
-export default App
