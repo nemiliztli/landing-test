@@ -100,6 +100,15 @@ gh pr merge <number> --merge     # merge commit; keep the branch
 git switch main && git pull
 ```
 
+**When the PR stops tracking files you keep locally** (`git rm --cached` plus a `.gitignore` entry), don't use `git switch main && git pull`. Your local `main` still tracks those files, so when the pull applies the merge it deletes them from disk. Back them up, then move `main` to the merge without switching through the old version:
+
+```bash
+git fetch origin
+git merge-base --is-ancestor main origin/main && git checkout -B main origin/main
+```
+
+The ancestor check makes sure local `main` has no commits of its own, which the reset would throw away. Afterwards, check that the files are still there.
+
 ## 6. Check the deploy
 
 Each merge into `main` starts `deploy.yml`. The run can take a few seconds to appear; retry if the lookup comes back empty:
