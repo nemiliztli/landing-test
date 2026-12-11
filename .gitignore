@@ -48,4 +48,5 @@ vite.config.*.timestamp-*
 # Internal brief and brandbook: keep out of this public repo
 # (glob: the filename on disk uses a decomposed accent, "Revisión")
 test_page.md
+prompt_page.md
 Brandbook_Nemili_Revisi*.pdf
