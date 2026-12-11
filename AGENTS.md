@@ -19,3 +19,7 @@ For every change to how the UI looks (you create, change, or delete a component,
 ## Shell
 
 On this device the preferred shell is **fish**. Write commands for the user in fish syntax (for example `set -x VAR value`, not `export VAR=value`).
+
+## Commits and PRs
+
+To commit, push, open a PR or merge, follow `.claude/skills/commit-and-pr/SKILL.md`: branch → checks → commit → PR → merge to main → verify the GitHub Pages deploy. The repo is public and `main` deploys the live site.
