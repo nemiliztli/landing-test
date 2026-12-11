@@ -1,111 +1,241 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* Familjen Grotesk, self-hosted (SIL OFL 1.1, see assets/fonts/OFL.txt).
+   Variable font, weights 400–700. There is no separate "Tight" family:
+   the brandbook's base text is Regular 400 set with tight leading and tracking. */
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/familjen-grotesk-normal-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/familjen-grotesk-normal-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/familjen-grotesk-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/familjen-grotesk-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme static {
+  /* Only brand tokens exist as utilities. */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --text-shadow-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+  --animate-*: initial;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  /* Brand palette (brandbook, digital color palette) */
+  --color-forest: #35794d;
+  --color-cobalt: #2e68bc;
+  --color-ink: #070505;
+  --color-warm: #f2efe4;
+  --color-orange: #dd6746;
+  --color-ochre: #ad8d56;
+
+  /* Derived tones (each pairing contrast-checked for WCAG AA) */
+  --color-forest-dark: #2a6140;
+  --color-forest-tint: #dce7da;
+  --color-cobalt-tint: #dce4ef;
+  --color-orange-light: #e57d60;
+  --color-orange-tint: #f6dcd2;
+  --color-paper: #faf8f2;
+  --color-deep: #e7e2d3;
+  --color-muted: #5b5549;
+  --color-dark-muted: #beb7a5;
+  --color-line: #d6d0bf;
+  --color-line-strong: #77705f;
+  --color-error: #a23b1e;
+  --color-disabled: #e2ddcf;
+
+  /* Semantic tokens, remapped by the surface-dark utility */
+  --color-fg: var(--color-ink);
+  --color-fg-muted: var(--color-muted);
+  --color-surface: var(--color-warm);
+  --color-edge: var(--color-line-strong);
+  --color-link: var(--color-cobalt);
+  --color-focus: var(--color-cobalt);
+
+  --font-sans: "Familjen Grotesk", sans-serif;
+
+  /* Type scale: 390px → desktop */
+  --text-display: clamp(2.25rem, 1.5rem + 3.2vw, 3rem);          /* 36–48 */
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+  --text-title: clamp(1.75rem, 1.35rem + 1.6vw, 2.25rem);        /* 28–36 */
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.015em;
+  --text-title--font-weight: 700;
+  --text-section: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);        /* 20–24 */
+  --text-section--line-height: 1.2;
+  --text-section--letter-spacing: -0.01em;
+  --text-section--font-weight: 700;
+  --text-card: 1.0625rem;                                         /* 17 */
+  --text-card--line-height: 1.3;
+  --text-card--letter-spacing: -0.005em;
+  --text-card--font-weight: 700;
+  --text-body: 1rem;                                              /* 16, set tight */
+  --text-body--line-height: 1.4;
+  --text-body--letter-spacing: -0.01em;
+  --text-small: 0.875rem;                                         /* 14 */
+  --text-small--line-height: 1.4;
+  --text-caption: 0.8125rem;                                      /* 13, italic details */
+  --text-caption--line-height: 1.35;
+  --text-caption--letter-spacing: 0.005em;
+
+  /* Modest radii. rounded-full only for the switch and status dots. */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Motion: always used as motion-safe:animate-* */
+  --animate-breathe: breathe 1.6s ease-in-out infinite alternate;
+  --animate-meet-left: meet-left 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-meet-right: meet-right 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-rise: rise 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes breathe {
+    from { transform: scale(1) rotate(0deg); }
+    to { transform: scale(1.12) rotate(-6deg); }
+  }
+  @keyframes meet-left {
+    from { transform: translateX(-3rem) rotate(-20deg); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes meet-right {
+    from { transform: translateX(3rem) rotate(20deg); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  /* transform only: text never animates through low opacity (axe contrast) */
+  @keyframes rise {
+    from { transform: translateY(0.5rem); }
+    to { transform: none; }
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+/* Black brand section: header on Welcome, Welcome hero, call stage. */
+@utility surface-dark {
+  background-color: var(--color-ink);
+  color: var(--color-warm);
+  --color-fg: var(--color-warm);
+  --color-fg-muted: var(--color-dark-muted);
+  --color-surface: var(--color-ink);
+  --color-edge: var(--color-warm);
+  --color-link: var(--color-warm);
+}
+
+/* Light panel that must stay light even inside a surface-dark ancestor (demo menu panel). */
+@utility surface-light {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  --color-fg: var(--color-ink);
+  --color-fg-muted: var(--color-muted);
+  --color-surface: var(--color-paper);
+  --color-edge: var(--color-line-strong);
+  --color-link: var(--color-cobalt);
+}
+
+/* Brandbook graphic-element pebbles (NOT the logo), used as CSS masks so any
+   palette color can fill them and they can mask initials or a future photo. */
+@utility pebble-solid-a {
+  aspect-ratio: 6 / 5;
+  mask: url("./assets/brand/pebble-solid-a.svg") center / contain no-repeat;
+}
+@utility pebble-solid-b {
+  aspect-ratio: 6 / 5;
+  mask: url("./assets/brand/pebble-solid-b.svg") center / contain no-repeat;
+}
+@utility pebble-outline-a {
+  aspect-ratio: 6 / 5;
+  mask: url("./assets/brand/pebble-outline-a.svg") center / contain no-repeat;
+}
+@utility pebble-outline-b {
+  aspect-ratio: 6 / 5;
+  mask: url("./assets/brand/pebble-outline-b.svg") center / contain no-repeat;
+}
+
+/* Big cropped "Nemili" in green on black (brandbook website example).
+   Parent must be `@container overflow-clip`. */
+@utility wordmark {
+  display: block;
+  font-weight: 400;
+  font-size: 45cqi;
+  line-height: 0.75;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  color: var(--color-forest);
+  margin-inline-start: -0.06em;
+  margin-block-end: -0.12em;
+  user-select: none;
+  pointer-events: none;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--color-warm);
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  body {
+    min-height: 100svh;
+    background-color: var(--color-warm);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    letter-spacing: var(--text-body--letter-spacing);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+  #root {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  h1, h2, h3 {
+    font-weight: 700;
+    text-wrap: balance;
   }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
