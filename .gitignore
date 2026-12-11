@@ -1,0 +1,46 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+Thumbs.db
+
+*storybook.log
+storybook-static
+
+# Env files (*.local above covers .env.local)
+.env
+.env.*
+!.env.example
+
+# Vitest: coverage report, browser-mode failure screenshots, attachments
+coverage
+__screenshots__
+.vitest-attachments
+
+# Vite temp config bundles, ESLint --cache
+vite.config.*.timestamp-*
+.eslintcache
+
+# Personal Claude Code settings (.claude/skills stays tracked)
+.claude/settings.local.json
